@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ConceptClarity</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="app">
+
+    <!-- LEFT PANEL -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">💡</span>
+        <span class="logo-text">Concept<strong>Clarity</strong></span>
+      </div>
+      <p class="tagline">AI-powered explanations for any concept, at any level.</p>
+
+      <nav class="nav-links">
+        <a href="#" class="nav-item active">🔍 Explore</a>
+        <a href="#" class="nav-item">📚 History</a>
+        <a href="#" class="nav-item">⚙️ Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Powered by Groq AI</span>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <div class="top-bar">
+        <h2>Ask a Concept</h2>
+        <span class="badge">Groq AI</span>
+      </div>
+
+      <div class="card form-card">
+        <div class="input-wrap">
+          <span class="input-icon">🔎</span>
+          <input type="text" id="concept" placeholder="e.g. Recursion, REST API, Photosynthesis..." autocomplete="off"/>
+        </div>
+
+        <div class="selectors">
+          <div class="selector-group">
+            <label>Level</label>
+            <div class="chips" id="levelGroup">
+              <button class="chip active" data-value="BEGINNER">Beginner</button>
+              <button class="chip" data-value="INTERMEDIATE">Intermediate</button>
+              <button class="chip" data-value="ADVANCED">Advanced</button>
+            </div>
+          </div>
+          <div class="selector-group">
+            <label>Type</label>
+            <div class="chips" id="typeGroup">
+              <button class="chip active" data-value="DEFINITION">Definition</button>
+              <button class="chip" data-value="DETAILED">Detailed</button>
+              <button class="chip" data-value="STEP_BY_STEP">Step-by-Step</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-explain" id="submitBtn" onclick="handleSubmit()">
+          <span id="btnText">✨ Explain It</span>
+          <span id="btnLoader" class="hidden">
+            <span class="spinner"></span> Thinking...
+          </span>
+        </button>
+      </div>
+
+      <!-- RESULT -->
+      <div class="card result-card hidden" id="resultCard">
+        <div class="result-header">
+          <div class="result-tags">
+            <span class="rtag blue" id="resultConcept"></span>
+            <span class="rtag green" id="resultLevel"></span>
+            <span class="rtag gold" id="resultType"></span>
+          </div>
+          <button class="copy-btn" onclick="copyResult()" title="Copy">⎘ Copy</button>
+        </div>
+        <div class="divider"></div>
+        <div class="result-body" id="resultText"></div>
+      </div>
+
+      <div class="error-box hidden" id="errorMsg"></div>
+
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
